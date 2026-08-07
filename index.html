@@ -12,11 +12,9 @@
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <style>
-        html, body, #map {
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
+        #map {
+            width: 994px;
+            height: 549px;
         }
         </style>
         <title></title>
@@ -27,6 +25,7 @@
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/multi-style-layer.js"></script>
         <script src="js/leaflet.rotatedMarker.js"></script>
         <script src="js/leaflet.pattern.js"></script>
         <script src="js/leaflet-hash.js"></script>
@@ -35,13 +34,13 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/Nay_1.js"></script>
-        <script src="data/tren_2.js"></script>
-        <script src="data/estaciones_3.js"></script>
+        <script src="data/Nucleo_1.js"></script>
+        <script src="data/Amortiguamiento_2.js"></script>
+        <script src="data/Reserva_3.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[19.65252757272332,-106.6747882763605],[23.477020029962656,-103.01288442199888]]);
+        }).fitBounds([[20.39668517859447,-107.58025975041713],[23.216413820557552,-102.09657742975322]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -123,47 +122,35 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        map.createPane('pane_BingSatellite_0');
-        map.getPane('pane_BingSatellite_0').style.zIndex = 400;
-        var layer_BingSatellite_0 = L.tileLayer('https://ecn.t3.tiles.virtualearth.net/tiles/a{q}.jpeg?g=0&dir=dir_n'', {
-            pane: 'pane_BingSatellite_0',
+        map.createPane('pane_OSMStandard_0');
+        map.getPane('pane_OSMStandard_0').style.zIndex = 400;
+        var layer_OSMStandard_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            pane: 'pane_OSMStandard_0',
             opacity: 1.0,
-            attribution: '',
+            attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, CC-BY-SA</a>',
             minZoom: 1,
             maxZoom: 28,
-            minNativeZoom: 1,
-            maxNativeZoom: 18
+            minNativeZoom: 0,
+            maxNativeZoom: 19
         });
-        layer_BingSatellite_0;
-        map.addLayer(layer_BingSatellite_0);
-        function pop_Nay_1(feature, layer) {
+        layer_OSMStandard_0;
+        map.addLayer(layer_OSMStandard_0);
+        function pop_Nucleo_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['CVEGEO'] !== null ? autolinker.link(String(feature.properties['CVEGEO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['CVE_ENT'] !== null ? autolinker.link(String(feature.properties['CVE_ENT']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Nivel'] !== null ? autolinker.link(String(feature.properties['Nivel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['NOMGEO'] !== null ? autolinker.link(String(feature.properties['NOMGEO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Shape_Leng'] !== null ? autolinker.link(String(feature.properties['Shape_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['CVE_CAP'] !== null ? autolinker.link(String(feature.properties['CVE_CAP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Shape_Area'] !== null ? autolinker.link(String(feature.properties['Shape_Area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['NOM_CAP'] !== null ? autolinker.link(String(feature.properties['NOM_CAP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['COV_'] !== null ? autolinker.link(String(feature.properties['COV_']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['COV_ID'] !== null ? autolinker.link(String(feature.properties['COV_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['AREA'] !== null ? autolinker.link(String(feature.properties['AREA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['PERIMETER'] !== null ? autolinker.link(String(feature.properties['PERIMETER']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['sup'] !== null ? autolinker.link(String(feature.properties['sup']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -173,57 +160,133 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Nay_1_0() {
+        var pattern_Nucleo_1_0 = new L.StripePattern({
+            weight: 0.3,
+            spaceWeight: 2.0,
+            color: '#ff0000',
+            opacity: 1.0,
+            spaceOpacity: 0,
+            angle: 315
+        });
+        pattern_Nucleo_1_0.addTo(map);
+        function style_Nucleo_1_0() {
             return {
-                pane: 'pane_Nay_1',
+                pane: 'pane_Nucleo_1',
+                stroke: false,
+                fillOpacity: 1,
+                fillPattern: pattern_Nucleo_1_0,
+                interactive: true,
+            }
+        }
+        var pattern_Nucleo_1_1 = new L.StripePattern({
+            weight: 0.3,
+            spaceWeight: 2.0,
+            color: '#ff0000',
+            opacity: 1.0,
+            spaceOpacity: 0,
+            angle: 225
+        });
+        pattern_Nucleo_1_1.addTo(map);
+        function style_Nucleo_1_1() {
+            return {
+                pane: 'pane_Nucleo_1',
+                stroke: false,
+                fillOpacity: 1,
+                fillPattern: pattern_Nucleo_1_1,
+                interactive: true,
+            }
+        }
+        function style_Nucleo_1_2() {
+            return {
+                pane: 'pane_Nucleo_1',
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(255,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 2.0,
+                fillOpacity: 0,
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Nucleo_1');
+        map.getPane('pane_Nucleo_1').style.zIndex = 401;
+        map.getPane('pane_Nucleo_1').style['mix-blend-mode'] = 'normal';
+        var layer_Nucleo_1 = new L.geoJson.multiStyle(json_Nucleo_1, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Nucleo_1',
+            layerName: 'layer_Nucleo_1',
+            pane: 'pane_Nucleo_1',
+            onEachFeature: pop_Nucleo_1,
+            styles: [style_Nucleo_1_0,style_Nucleo_1_1,style_Nucleo_1_2,]
+        });
+        bounds_group.addLayer(layer_Nucleo_1);
+        map.addLayer(layer_Nucleo_1);
+        function pop_Amortiguamiento_2(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Nivel'] !== null ? autolinker.link(String(feature.properties['Nivel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Leng'] !== null ? autolinker.link(String(feature.properties['Shape_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Area'] !== null ? autolinker.link(String(feature.properties['Shape_Area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Amortiguamiento_2_0() {
+            return {
+                pane: 'pane_Amortiguamiento_2',
+                opacity: 1,
+                color: 'rgba(157,152,1,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(152,125,183,1.0)',
+                fillColor: 'rgba(255,247,1,1.0)',
                 interactive: true,
             }
         }
-        map.createPane('pane_Nay_1');
-        map.getPane('pane_Nay_1').style.zIndex = 401;
-        map.getPane('pane_Nay_1').style['mix-blend-mode'] = 'normal';
-        var layer_Nay_1 = new L.geoJson(json_Nay_1, {
+        map.createPane('pane_Amortiguamiento_2');
+        map.getPane('pane_Amortiguamiento_2').style.zIndex = 402;
+        map.getPane('pane_Amortiguamiento_2').style['mix-blend-mode'] = 'normal';
+        var layer_Amortiguamiento_2 = new L.geoJson(json_Amortiguamiento_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Nay_1',
-            layerName: 'layer_Nay_1',
-            pane: 'pane_Nay_1',
-            onEachFeature: pop_Nay_1,
-            style: style_Nay_1_0,
+            dataVar: 'json_Amortiguamiento_2',
+            layerName: 'layer_Amortiguamiento_2',
+            pane: 'pane_Amortiguamiento_2',
+            onEachFeature: pop_Amortiguamiento_2,
+            style: style_Amortiguamiento_2_0,
         });
-        bounds_group.addLayer(layer_Nay_1);
-        map.addLayer(layer_Nay_1);
-        function pop_tren_2(feature, layer) {
+        bounds_group.addLayer(layer_Amortiguamiento_2);
+        map.addLayer(layer_Amortiguamiento_2);
+        function pop_Reserva_3(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['gid'] !== null ? autolinker.link(String(feature.properties['gid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? autolinker.link(String(feature.properties['OBJECTID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['nom_corr'] !== null ? autolinker.link(String(feature.properties['nom_corr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Nivel'] !== null ? autolinker.link(String(feature.properties['Nivel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['concesion'] !== null ? autolinker.link(String(feature.properties['concesion']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Shape_Leng'] !== null ? autolinker.link(String(feature.properties['Shape_Leng']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['nom_tram'] !== null ? autolinker.link(String(feature.properties['nom_tram']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['tipo_via'] !== null ? autolinker.link(String(feature.properties['tipo_via']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['edo_fis'] !== null ? autolinker.link(String(feature.properties['edo_fis']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['lon_km'] !== null ? autolinker.link(String(feature.properties['lon_km']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Shape_Area'] !== null ? autolinker.link(String(feature.properties['Shape_Area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -233,104 +296,52 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_tren_2_0() {
+        var pattern_Reserva_3_0 = new L.StripePattern({
+            weight: 0.3,
+            spaceWeight: 2.0,
+            color: '#33a02c',
+            opacity: 1.0,
+            spaceOpacity: 0,
+            angle: 315
+        });
+        pattern_Reserva_3_0.addTo(map);
+        function style_Reserva_3_0() {
             return {
-                pane: 'pane_tren_2',
+                pane: 'pane_Reserva_3',
+                stroke: false,
+                fillOpacity: 1,
+                fillPattern: pattern_Reserva_3_0,
+                interactive: true,
+            }
+        }
+        function style_Reserva_3_1() {
+            return {
+                pane: 'pane_Reserva_3',
                 opacity: 1,
-                color: 'rgba(183,72,75,1.0)',
+                color: 'rgba(51,160,44,1.0)',
                 dashArray: '',
                 lineCap: 'square',
                 lineJoin: 'bevel',
-                weight: 1.0,
+                weight: 2.0,
                 fillOpacity: 0,
                 interactive: true,
             }
         }
-        map.createPane('pane_tren_2');
-        map.getPane('pane_tren_2').style.zIndex = 402;
-        map.getPane('pane_tren_2').style['mix-blend-mode'] = 'normal';
-        var layer_tren_2 = new L.geoJson(json_tren_2, {
+        map.createPane('pane_Reserva_3');
+        map.getPane('pane_Reserva_3').style.zIndex = 403;
+        map.getPane('pane_Reserva_3').style['mix-blend-mode'] = 'normal';
+        var layer_Reserva_3 = new L.geoJson.multiStyle(json_Reserva_3, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_tren_2',
-            layerName: 'layer_tren_2',
-            pane: 'pane_tren_2',
-            onEachFeature: pop_tren_2,
-            style: style_tren_2_0,
+            dataVar: 'json_Reserva_3',
+            layerName: 'layer_Reserva_3',
+            pane: 'pane_Reserva_3',
+            onEachFeature: pop_Reserva_3,
+            styles: [style_Reserva_3_0,style_Reserva_3_1,]
         });
-        bounds_group.addLayer(layer_tren_2);
-        map.addLayer(layer_tren_2);
-        function pop_estaciones_3(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gid'] !== null ? autolinker.link(String(feature.properties['gid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id_estffcc'] !== null ? autolinker.link(String(feature.properties['id_estffcc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cve_ent'] !== null ? autolinker.link(String(feature.properties['cve_ent']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_ent'] !== null ? autolinker.link(String(feature.properties['nom_ent']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cve_mun'] !== null ? autolinker.link(String(feature.properties['cve_mun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_mun'] !== null ? autolinker.link(String(feature.properties['nom_mun']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_est'] !== null ? autolinker.link(String(feature.properties['nom_est']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_city'] !== null ? autolinker.link(String(feature.properties['nom_city']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_estaciones_3_0() {
-            return {
-                pane: 'pane_estaciones_3',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(225,89,137,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_estaciones_3');
-        map.getPane('pane_estaciones_3').style.zIndex = 403;
-        map.getPane('pane_estaciones_3').style['mix-blend-mode'] = 'normal';
-        var layer_estaciones_3 = new L.geoJson(json_estaciones_3, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_estaciones_3',
-            layerName: 'layer_estaciones_3',
-            pane: 'pane_estaciones_3',
-            onEachFeature: pop_estaciones_3,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.circleMarker(latlng, style_estaciones_3_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_estaciones_3);
-        map.addLayer(layer_estaciones_3);
+        bounds_group.addLayer(layer_Reserva_3);
+        map.addLayer(layer_Reserva_3);
         setBounds();
-        </script>        
+        </script>
     </body>
 </html>
